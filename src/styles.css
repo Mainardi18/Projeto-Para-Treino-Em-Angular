@@ -9,3 +9,24 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 mat-form-field {
   width: 100% !important;
 }
+
+@layer utilities {
+.scrollbar-thumb-transparent::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-thumb-transparent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thumb-transparent::-webkit-scrollbar-thumb {
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+
+.scrollbar-thumb-transparent {
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff transparent;
+}
+}
