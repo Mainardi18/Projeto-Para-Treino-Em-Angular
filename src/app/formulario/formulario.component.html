@@ -1,0 +1,42 @@
+<div class="w-full p-6">
+  <div class="w-full p-3"></div>
+
+  <mat-card class="w-full p-3">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <mat-form-field class="w-full">
+        <mat-label>Título</mat-label>
+        <input matInput [(ngModel)]="tarefa.titulo">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Prazo</mat-label>
+        <input
+          matInput
+          placeholder="DD/MM/AAAA"
+          [(ngModel)]="tarefa.prazo"
+          [matDatepicker]="dp"
+        >
+        <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+        <mat-datepicker #dp></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="w-full md:col-span-2">
+        <mat-label>Descrição</mat-label>
+        <textarea matInput rows="4" [(ngModel)]="tarefa.descricao"></textarea>
+      </mat-form-field>
+
+    </div>
+
+    <div class="grid grid-cols-3 align-center w-full p-3">
+      <span></span>
+      <button mat-flat-button color="primary" (click)="salvar()" class="px-4 py-2 text-white dark:text-white !rounded-full">
+        <span>SALVAR</span>
+      </button>
+      <span></span>
+    </div>
+  </mat-card>
+
+
+
+</div>

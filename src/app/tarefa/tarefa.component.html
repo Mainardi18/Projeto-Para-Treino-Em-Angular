@@ -1,0 +1,32 @@
+<div class="p-3 bg-white rounded-lg">
+  <mat-toolbar
+  class="grid grid-cols-4 gap-3 rounded-lg"
+  [color]="tarefa.conclusao? 'primary' : 'warn'">
+    <span class="">{{tarefa.titulo}}</span>
+
+    <mat-checkbox
+    class="w-full"
+    [(ngModel)]="tarefa.conclusao"
+    (change)="concluirTarefa()"
+    ></mat-checkbox>
+
+    <button [routerLink]="['/', tarefa.id]">
+      <mat-icon>link</mat-icon>
+    </button>
+
+    <button (click)="excluir()">
+      <mat-icon>delete_outline</mat-icon>
+    </button>
+  </mat-toolbar>
+  <mat-card class="p-3">
+    <mat-card-title *ngIf="tarefa.prazo">
+      Valido até {{tarefa.prazo | date: 'dd/MM/YY'}}
+    </mat-card-title>
+    <mat-card-title *ngIf="!tarefa.prazo">
+      Essa tarefa não possui prazo
+    </mat-card-title>
+    <mat-card-content>
+      {{tarefa.descricao}}
+    </mat-card-content>
+  </mat-card>
+</div>

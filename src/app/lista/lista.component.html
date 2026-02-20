@@ -1,0 +1,60 @@
+<div class="w-full p-6">
+  <div class="flex justify-center items-center h-32" *ngIf="carregando">
+    <div class="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+
+  <div *ngIf="!carregando" class="relative border-2 rounded p-3 mb-16">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <span class="absolute -top-2.5 left-3 bg-white px-1 text-sm">
+        Visualizar Tarefas
+      </span>
+      <mat-form-field>
+        <mat-select placeholder="Filtrar Atividades" [(ngModel)]="filtro.conclusao" (ngModelChange)="onChange($event)" >
+          <mat-option [value]="null">
+          Todas
+          </mat-option>
+          <mat-option [value]="false">
+          Pendentes
+          </mat-option>
+          <mat-option [value]="true">
+          Concluidas
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="col-span-2">
+        <input matInput placeholder="Buscar por Nome" [(ngModel)]="filtro.titulo" (ngModelChange)="onChange($event)">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Prazo</mat-label>
+        <input
+          matInput
+          placeholder="Prazo Até"
+          [(ngModel)]="filtro.prazo"
+          [matDatepicker]="dp"
+          (ngModelChange)="onChange($event)"
+        >
+        <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+        <mat-datepicker #dp></mat-datepicker>
+      </mat-form-field>
+
+    </div>
+
+    <h1 class="text-3xl tracking-tight leading-8" [ngSwitch]="tarefasFiltradas.length">
+      <ng-container *ngSwitchCase="0">Sem Tarefas Por Enquanto...</ng-container>
+      <ng-container *ngSwitchCase="1">Minha Tarefa Pendente</ng-container>
+      <ng-container *ngSwitchDefault>Minhas Tarefas Pendentes</ng-container>
+    </h1>
+    <h3 class="text-xl tracking-tight leading-8" *ngIf="tarefasFiltradas.length > 0">
+      <ng-container *ngIf="conclusoes === 0">Ainda há muito trabalho pela frente</ng-container>
+      <ng-container *ngIf="conclusoes === tarefasFiltradas.length">Você concluiu todas! Parabéns!</ng-container>
+      <ng-container *ngIf="conclusoes > 0 && conclusoes < tarefasFiltradas.length">Quase lá...</ng-container>
+    </h3>
+
+    <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4s">
+      <li *ngFor="let tarefa of tarefasFiltradas">
+        <app-tarefa [tarefa]="tarefa" (exclusao)="excluir($event)" (conclusao)="concluir($event)"></app-tarefa>
+      </li>
+    </ul>
+  </div>
+</div>
